@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="SoleScout — AI-powered shoe price finder. Find the cheapest New Balance and other shoes across Amazon, Zappos, and all major US retailers."/>
+<meta name="theme-color" content="#0c0c0c"/>
+<title>SoleScout — AI Shoe Finder</title>
+
+<!-- PWA manifest -->
+<link rel="manifest" href="/manifest.json"/>
+<link rel="apple-touch-icon" href="/icon-192.png"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo-wrap">
+      <span class="logo">SOLE<span class="logo-accent">SCOUT</span></span>
+      <span class="logo-sub">AI Shoe Finder</span>
+    </div>
+    <div class="hdr-right">
+      <button class="hdr-pill" onclick="openDrawer()">History</button>
+      <button class="hdr-pill accent-pill" id="emailResultsBtn" onclick="openEmailModal()" style="display:none">✉ Email results</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT PANEL -->
+    <div class="left">
+      <div class="left-section">
+        <div class="section-lbl">Your email</div>
+        <div class="field">
+          <label>Where to send recommendations</label>
+          <input type="email" id="emailInput" placeholder="you@example.com"/>
+        </div>
+      </div>
+
+      <hr class="sep"/>
+
+      <div class="left-section">
+        <div class="section-lbl">Shoe specs</div>
+        <div class="field" style="margin-bottom:8px">
+          <label>Brand &amp; model</label>
+          <input type="text" id="modelInput" value="New Balance 880" placeholder="e.g. New Balance 880"/>
+        </div>
+        <div class="row2" style="margin-bottom:8px">
+          <div class="field">
+            <label>Gender</label>
+            <select id="genderInput">
+              <option value="Men's" selected>Men's</option>
+              <option value="Women's">Women's</option>
+              <option value="Unisex">Unisex</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>US Size</label>
+            <input type="text" id="sizeInput" value="11" placeholder="11"/>
+          </div>
+        </div>
+        <div class="row2" style="margin-bottom:8px">
+          <div class="field">
+            <label>Width</label>
+            <select id="widthInput">
+              <option>B (Narrow)</option>
+              <option>D (Standard)</option>
+              <option selected>2E (Wide)</option>
+              <option>4E (X-Wide)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Color</label>
+            <input type="text" id="colorInput" value="Any" placeholder="Any / Black…"/>
+          </div>
+        </div>
+        <div class="field">
+          <label>Max budget (optional)</label>
+          <input type="text" id="budgetInput" placeholder="e.g. $150"/>
+        </div>
+      </div>
+
+      <hr class="sep"/>
+
+      <div class="left-section">
+        <div class="section-lbl">Activity</div>
+        <div class="log" id="logEl"><span class="log-empty">Ready — fill in specs and search.</span></div>
+      </div>
+
+      <button class="search-btn" id="searchBtn" onclick="runSearch()">
+        <div class="spin" id="spin"></div>
+        <span id="btnTxt">SEARCH</span>
+      </button>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right" id="rightPanel">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">👟</div>
+        <div class="empty-t">NO RESULTS YET</div>
+        <div class="empty-s">Configure your specs on the left and hit Search.</div>
+      </div>
+
+      <div class="loading-state" id="loadingState">
+        <div class="loading-lbl" id="loadingLbl">Initializing search…</div>
+        <div class="loading-track"><div class="loading-fill" id="loadingFill"></div></div>
+        <div class="loading-retailers" id="retailerChips"></div>
+      </div>
+
+      <div id="resultsWrap" style="display:none">
+        <div class="rh">
+          <div class="rh-title">RESULTS</div>
+          <div class="rh-count" id="rhCount"></div>
+        </div>
+        <div class="results-grid" id="grid"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- EMAIL MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-title">SEND RESULTS</div>
+    <div class="modal-sub">Email these deals to your inbox with direct purchase links.</div>
+    <div class="field" style="margin-bottom:14px">
+      <label>Email address</label>
+      <input type="email" id="modalEmail" placeholder="you@example.com"/>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeEmailModal()">Cancel</button>
+      <button class="btn-primary" id="sendBtn" onclick="sendEmail()">SEND</button>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORY DRAWER -->
+<div class="drawer-bg" id="drawerBg" onclick="closeDrawer()">
+  <div class="drawer" onclick="event.stopPropagation()">
+    <div class="drawer-close" onclick="closeDrawer()">✕ Close</div>
+    <div class="section-lbl" style="margin-bottom:12px">Search History</div>
+    <div id="historyList"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
