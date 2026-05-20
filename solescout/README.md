@@ -41,7 +41,7 @@ For standalone hosting, you need to proxy the API key through a serverless funct
 
 ### Adding your own API key (for standalone use)
 1. Get an Anthropic API key at console.anthropic.com
-2. In Vercel → Settings → Environment Variables, add:
+2. In Vercel → Settings → Environment Variables, add :
    - `ANTHROPIC_API_KEY` = your key
 3. Create `/api/chat.js` as a Vercel serverless function that proxies requests to Anthropic
 4. Update `API_URL` in `app.js` to `/api/chat`
